@@ -925,6 +925,8 @@ Verification items carried past P0 (decided 2026-10-28; each has a gate, and the
 | V-07 | Cloudflare Pages access-policy limits on the free plan; immutable releases on a private repository | Only if a library wants a private preview or release; otherwise none |
 
 
+**Note, 2026-12-14 (ADR-014).** Template development was frozen at beta after the release candidate `v0.9.0` (P4 step 5), because the RE risk library is being built as a standalone repository (RE library DR-31). The rest of P4 was not run and the gate below was not pursued: FR6.1 (V-06), FR7.2, the Master Test Plan run and the update of §15 are open, recorded as known gaps G43 to G47. The P4 row and §15 are left as they stood; the stopped plan, with each step's state and its actuals, is in `docs/development/plan/archive/2026-12-p4-frozen/`.
+
 Template v1.0.0 (stable) gate:
 
 - V-01 to V-13 closed, with outcomes recorded in the DDR.

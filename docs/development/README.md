@@ -4,6 +4,8 @@ This folder records how the OKF library template itself is specified, designed, 
 
 For the mixed-change rule (SDD AD-18), `docs/` counts as tooling: a pull request that changes `docs/` and `knowledge/` together fails unless it is labelled `profile-migration` (QA-70).
 
+**Status: frozen at beta on 2026-12-14.** Development stopped after the `v0.9.0` release candidate, because the RE risk library, the template's only intended user, is being built as a standalone repository (RE library DR-31); `v1.0.0` is not pursued. See [ADR-014](adr/ADR-014-freeze-template-at-beta.md) and the stopped P4 plan in [`plan/archive/2026-12-p4-frozen/`](plan/archive/2026-12-p4-frozen/todo.md).
+
 ## Paths
 
 | Path | Holds | Naming | Owner |

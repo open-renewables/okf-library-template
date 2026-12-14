@@ -296,6 +296,8 @@ The template is built to the SDD build plan (SDD §14): verification spikes (P0)
 
 Template v1.0.0 gate: CI passes; a second person instantiates a library in under 30 minutes (FR6.1); an agent using the bundle produces outputs that a reviewer can trace to concept `uid`s and a release tag (FR7.2).
 
+**Note, 2026-12-14.** The v1.0.0 gate was not pursued. Template development was frozen at beta after the release candidate `v0.9.0`, because the RE risk library, the first library planned on the template, is being built as a standalone repository (RE library decision DR-31; template ADR-014). FR6.1 and FR7.2 have no acceptance result. This document still names OKF v0.2 where the template moved to v0.3 (ADR-013), because the wording for that change was not applied before the freeze. Status stays `accepted`.
+
 Upstream engagement: open an issue on the OKF repository proposing a profile declaration convention, covering body sections and vocabularies as well as frontmatter, and contribute the profile validator back as a standalone tool.
 
 ## Related documents
