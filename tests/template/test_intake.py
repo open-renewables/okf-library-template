@@ -69,10 +69,12 @@ def test_the_pull_request_template_prompts_for_the_four_labels() -> None:
         assert label in LABELS
 
 
-def test_dependabot_watches_actions_and_python_dependencies() -> None:
-    data = yaml_of(GITHUB / "dependabot.yml")
-    assert isinstance(data, dict)
-    assert {u["package-ecosystem"] for u in data["updates"]} == {"github-actions", "uv"}
+def test_dependabot_version_updates_are_off_while_frozen() -> None:
+    # ADR-014: template development is frozen at beta, so the template carries no
+    # dependabot.yml and Dependabot opens no version-update pull requests. Restore the
+    # file from v0.9.0 (it watched github-actions and uv weekly) if development resumes.
+    assert not (GITHUB / "dependabot.yml").exists()
+    assert not (GITHUB / "dependabot.yaml").exists()
 
 
 def test_the_code_owners_cover_every_tooling_and_content_path() -> None:
@@ -97,7 +99,6 @@ def test_config_commands_cover_the_files_that_exist(tmp_path: Path) -> None:
         "vendor.github-issue-forms",
         "vendor.github-issue-config",
         "vendor.github-workflows",
-        "vendor.dependabot",
     ]
     assert all(c[:3] == ["uvx", "check-jsonschema", "--builtin-schema"] for c in commands)
     assert ".github/ISSUE_TEMPLATE/config.yml" not in commands[0]
@@ -106,10 +107,18 @@ def test_config_commands_cover_the_files_that_exist(tmp_path: Path) -> None:
     (workflows / "a.yml").write_text("name: a\n", encoding="utf-8")
     expected = [["uvx", "check-jsonschema", "--builtin-schema", "vendor.github-workflows", ".github/workflows/a.yml"]]
     assert config_commands(tmp_path) == expected
+    (tmp_path / ".github" / "dependabot.yml").write_text("version: 2\n", encoding="utf-8")
+    assert config_commands(tmp_path)[-1] == [
+        "uvx",
+        "check-jsonschema",
+        "--builtin-schema",
+        "vendor.dependabot",
+        ".github/dependabot.yml",
+    ]
 
 
 def test_check_config_prints_or_refuses(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
     assert check_config_main(["--root", str(ROOT), "--print-command"]) == 0
-    assert capsys.readouterr().out.count("check-jsonschema") == 4
+    assert capsys.readouterr().out.count("check-jsonschema") == 3  # no dependabot.yml while frozen (ADR-014)
     monkeypatch.setattr(supply_cli.shutil, "which", lambda _name: None)
     assert check_config_main(["--root", str(ROOT)]) == 2
