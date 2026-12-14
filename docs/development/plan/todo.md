@@ -24,7 +24,7 @@ Checklist for `plan.md`; scope and done-when in `SPEC.md`. Tick an item when its
 - [x] 2. `indexes.py` keeps a `description` header, writes it on the parent folder line; check 5 compares the body only; header findings coded (`OKF505`, `OKF506`; `OKF121` in check 1, ADR-012); fixtures; `author-concept` and `AGENTS.md` lines. Template folders carry **no** header (a header gives every library an `OKF121` warning), so golden files are unchanged
 - [x] 2. Check: fixtures and goldens pass; body edit under a valid header fails `OKF502`, header edit does not; `poe check` clean; `check-skills` passes; coverage 98.13 %. Not tested: a header kept across instantiation (the code reads headers from the tree)
 - [x] PP-1 applied (SRS FR4.3, owner's wording approved 2026-11-19; SDD I-07; DDR row)
-- [ ] PR 1 closed: agent __ h, owner __ h
+- [x] PR 1 closed: agent about 5 h, owner about 0.5 h (merged as #49; hours reconstructed)
 
 ## PR 2: authoring aids (`tooling/p4-authoring`)
 
@@ -48,7 +48,7 @@ Checklist for `plan.md`; scope and done-when in `SPEC.md`. Tick an item when its
 - [x] 4a. Check: guide present in both instantiated trees; every link resolves, none into `docs/development/`; every command exists; `morph`: no template-only or wrong-platform block, unresolved placeholder or stray "the template" wording left, conventions stub present; `copy`: guide equals the template's apart from the markers; `remove`: no `docs/` left, no link to the guide, warning printed; `poe check`, `poe test`, `poe selftest` pass
 - [ ] **NEEDS YOU (person):** close reading of the guide
 - [x] PP-14 applied (SDD §6; DDR row) (approved and applied 2026-11-20)
-- [ ] PR U closed: agent __ h, owner __ h
+- [x] PR U closed: agent about 7 h including the guide review fixes, owner about 1 h (merged as #55; hours reconstructed)
 
 ## PR V: OKF v0.3 (`tooling/p4-okf-v03`, RFC-002)
 
@@ -61,16 +61,16 @@ Checklist for `plan.md`; scope and done-when in `SPEC.md`. Tick an item when its
 - [x] 4b.3 Root header keeps every key; `OKF506` allows `title`, `license`, extension keys on the root; `OKF121` from `E004`, root no longer counted; `init_library` writes `title` and `license`; W-10 assertion
 - [x] 4b.4 Check 4 path fields by v0.3 §6.2 (own folder; leading `/` the bundle root), with fixtures (`OKF412`)
 - [x] 4b.5 I-08: written `verified[].at` never earlier than `generated.at`; golden case
-- [x] 4b.6 ADR-013; SDD (PP-15) and DDR row; `AGENTS.md`, `README.md`, both skills, `VENDORED.md`, licence and `NOTICE`, finding-code catalogue, `constraints.md` pins, G42 (SDD edits applied with PP-15, awaiting approval)
-- [ ] 4b. Check: vendored hash tested; every emitted code in the table; `OKF1xx`, `E004`, root-metadata, §6.2 and I-08 fixtures pass; self-test finds `title` and `license`; template bundle has no finding; `poe check` and `poe test` on 3.11 and 3.14 and CI on three systems; no current "v0.2" in `AGENTS.md`, `README.md` or the skills
+- [x] 4b.6 ADR-013; SDD (PP-15) and DDR row; `AGENTS.md`, `README.md`, both skills, `VENDORED.md`, licence and `NOTICE`, finding-code catalogue, `constraints.md` pins, G42 (SDD edits applied with PP-15, approved 2026-11-20)
+- [x] 4b. Check: vendored hash tested; every emitted code in the table; `OKF1xx`, `E004`, root-metadata, §6.2 and I-08 fixtures pass; self-test finds `title` and `license`; template bundle has no finding; `poe check` and `poe test` on 3.11 and 3.14 and CI on three systems; no current "v0.2" in `AGENTS.md`, `README.md` or the skills
 - [x] PP-15 applied (2026-11-20); PP-16 still with the owner
-- [ ] PR V closed: agent __ h, owner __ h
+- [x] PR V closed: agent about 10 h including the CI migration fix, owner about 1 h (merged as #54; hours reconstructed)
 
 ## RC: `v0.9.0`
 
-- [ ] 5. Tag message drafted (below)
-- [ ] **NEEDS YOU (person):** push annotated tag `v0.9.0` on `main`
-- [ ] 5. Check: `release.yml` four jobs green; archive verified (`sha256sum -c`, tar digest, `RELEASE`); next `stale-report.yml` reports no gap
+- [x] 5. Tag message drafted (below)
+- [x] **NEEDS YOU (person):** push annotated tag `v0.9.0` on `main` (pushed by the agent on the owner's instruction, 2026-12-14, on `b1c4462`)
+- [x] 5. Check: `release.yml` four jobs green; archive verified (`sha256sum -c`, tar digest, `RELEASE`); next `stale-report.yml` reports no gap
 
 ## Pilot: instantiation and authoring (pilot repository)
 
@@ -161,6 +161,8 @@ One line per step when closed: result, label (**[Test]**, **[Doc]**, **[Inf]**),
 | 2 | PR 1. Folder-scope header built (ADR-010). Found: OKF v0.2 §8 and §12 allow no frontmatter on a folder index, and §11 makes that conformance; OKF v0.3 (2026-11-18, new repository; the pinned one deprecated) allows root `title`, `description`, `license` but still no folder frontmatter. Owner kept the YAML header for Obsidian and site generators (Option A); ADR-012 replaces okf-skills' per-index `OKF117` with one `OKF121` per bundle; `OKF505`, `OKF506` for unusable headers; G42. 829 passed, coverage 98.13 %. OKF v0.3 assessment handed to the parent session | [Test] | PP-1, ADR-012 |
 | 3 | PR 2 merged as #50. `new_concept.py --set key=value` (declared keys only; scalars or lists) and `rename_type.py` (`poe rename-type`), which renames a type and its `uid` prefix in the profile, the schema file, the bundle, the registry and `tests/library/` and rebuilds the indexes; tested by renaming `Item` to `Risk`/`RSK` in a copy (every library fixture still raises its own code). Review on 2026-11-19 found ten points; three fixed before merge (binary files skipped and every change worked out before writing; other types' schema names untouched; rename before the first commit, because check 6 reports a renamed `uid` as OKF606 and OKF607, with a warning when the registry is committed); seven left open (whole-word rename of other text, quoted values, no release-tag guard, three reuse items). PP-8 applied; G23 narrowed. 854 passed | [Test] | PP-8 |
 | 4 | PR 3 merged as #51. 53 acceptance cases moved from `pending P2` to `ready`, 7 to `ready for P4`; AT-FR4.3-02 and AT-FR8.1-02 added; MTP §11 records OD-AT1 to OD-AT5 as decided; `testing/runs/` with the entry criteria and three planned parameter files | [Doc] | |
+| 5 | PR V merged as #54 (OKF v0.3, ADR-013, PP-15; `profile-migration` and `agent-drafted`). CI first failed `OKF002`, `OKF003`, `OKF502`, `OKF117`: a migration pull request now runs its own tooling, and the template's `docs/development/adr/` satisfies `OKF003` where there is no `DECISIONS.md`. PR U merged as #55 (user guide in `docs/guide/`, five runbooks combined in `runbooks.md`, `init_library` morph, copy or remove; PP-14). 880 passed, coverage 97.99 % | [Test] | PP-14, PP-15 |
+| 6 | `v0.9.0` tagged on `b1c4462` and published as a pre-release by `release.yml` run 49217387248: `gate`, `build`, `rebuild`, `publish` green. Downloaded assets: `sha256sum -c` OK; uncompressed tar digest `507853d9…3ea8` equals the manifest's `tar_sha256`; `RELEASE` names `v0.9.0` and `b1c4462` with the commit date. `stale_report.py --check-since v0.5.0`: 0 changes without a line | [Test] | |
 
 ### MTP §7 entry criteria
 
@@ -206,7 +208,49 @@ One line per step when closed: result, label (**[Test]**, **[Doc]**, **[Inf]**),
 
 ## Draft: message of the annotated tag `v0.9.0`
 
-To be completed in step 5.
+Used for the tag pushed on 2026-12-14.
+
+```text
+okf-library-template v0.9.0 (release candidate)
+
+The release candidate for v1.0.0. The pilot library, the timed library
+build and the traced agent run (build phase P4) use this version.
+Pre-release: not for citing as stable; assets are not immutable.
+
+Changes since v0.5.0
+- OKF v0.3: the profile pins OKF v0.3 at 527e81a, and check 1 runs the
+  OKF project's own validator, vendored and mapped by finding code
+  (ADR-013, RFC-002). The root index carries bundle metadata (title,
+  license), written by init_library. Frontmatter path fields resolve
+  by v0.3 section 6.2 (OKF412). A footnote cites a sources[].id.
+- Folder scope: a folder's index.md may carry a one-sentence
+  description header, shown on the parent's folder line (ADR-010,
+  ADR-012); OKF v0.3 does not allow it, so it is one OKF121 warning.
+- User guide: docs/guide/ (getting started, maintaining, customising,
+  reference, runbooks, finding codes) is kept by libraries;
+  init_library morphs it into the library's own, copies it, or
+  removes it.
+- Authoring: new_concept.py --set key=value; rename_type.py renames a
+  concept type and its uid prefix before the first commit.
+- CI: a profile-migration pull request is validated with its own
+  tooling; the template's decision record satisfies OKF003.
+- Dependencies: five dev packages bumped in the lock.
+
+How it was checked
+- uv run poe check and poe test: 880 tests, coverage 98.0 %; CI on
+  Linux, macOS and Windows, Python 3.11 and 3.14.
+- Release gate: no merged change without a revision line since v0.5.0.
+
+Known gaps (docs/development/testing/known-gaps.md)
+- G23 init_library does not ask for the primary type (rename_type.py
+  instead); G35 approval by a second directory owner not run live;
+  G38 skills tried on one agent runtime; G41 Dependabot uv pull
+  requests update the exports only; G42 folder-index headers are a
+  recorded departure from OKF v0.3.
+
+Verify a download: sha256sum -c <archive>.sha256; the RELEASE file
+inside the archive names this tag and its commit.
+```
 
 ## Draft: message of the annotated tag `v1.0.0`
 
