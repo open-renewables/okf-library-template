@@ -1,5 +1,7 @@
 # Plan: build phase P4
 
+**Stopped on 2026-12-14: template development frozen at beta (ADR-014, RE library decision DR-31).** Steps 1 to 5 are done and `v0.9.0` is the last release; steps 6 to 14 were not started and the v1.0.0 gate is not pursued. The state of each step and the reconstructed actuals are in `todo.md`, "Freeze: state of each step". The text below is kept as approved; its forward-looking parts no longer apply.
+
 Status: **Approved by the owner on 2026-11-19:** the plan as drafted; OD-9, OD-22, OD-23 and OD-24 answered explicitly (2026-11-17), the other open decisions on their defaults; scope kept rather than trimmed. PP-1 is P3 PP-13 (approved 2026-11-14); PP-2 to PP-14 are approved one by one when their text is shown. **Amended on 2026-11-19 by RFC-002** (OKF v0.3, owner decisions D1 to D7): step 4b and PR V added before the release candidate, PP-15 and PP-16 added, ADR numbers corrected (ADR-013 is the v0.3 move; the PR 6 site-generator ADR takes the next free number, ADR-014 unless another is taken first); the amendment was approved by the owner on 2026-11-19. Nothing is built. What is built and why: `SPEC.md` (abbreviations are defined there). Checklist: `todo.md`. Effort is in **agent build hours**, **owner hours** and calendar days, as in P2 and P3; the basis is in "Effort". The SDD §14 P4 row (agent 26–37 h, owner 9–10 h, 6–9 days, P3 PP-15) is not edited here (PP-9).
 
 **NEEDS YOU** marks a step that needs a decision, person, account, machine or setting that only the owner can supply. Types: *decision*, *person*, *account*, *machine*, *setting*.
@@ -106,7 +108,7 @@ Check: the guide exists in both instantiated trees and every relative link resol
 
 ### 4b. OKF v0.3 (PR V)
 
-Added 2026-11-19 by RFC-002 ([`../rfcs/RFC-002-okf-v0.3.md`](../rfcs/RFC-002-okf-v0.3.md), accepted). The owner's decisions D1 to D7 are in its "Decision" section: move within P4, before the `v0.9.0` release candidate (D1), so the pilot, the library-build test and the agent run all test v0.3. Numbered 4b so later step numbers stay stable. It starts after PR 1 (`tooling/p4-index-header`, #49, merged 2026-11-19), because both change `OKF121` and `OKF506` in `conformance.py` and `indexes.py`.
+Added 2026-11-19 by RFC-002 ([`../rfcs/RFC-002-okf-v0.3.md`](../../../rfcs/RFC-002-okf-v0.3.md), accepted). The owner's decisions D1 to D7 are in its "Decision" section: move within P4, before the `v0.9.0` release candidate (D1), so the pilot, the library-build test and the agent run all test v0.3. Numbered 4b so later step numbers stay stable. It starts after PR 1 (`tooling/p4-index-header`, #49, merged 2026-11-19), because both change `OKF121` and `OKF506` in `conformance.py` and `indexes.py`.
 
 Work (RFC-002 §3 items 1 to 6):
 

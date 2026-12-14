@@ -1,19 +1,21 @@
 # SPEC: build phase P4, pilot and hardening
 
+**Stopped on 2026-12-14: template development frozen at beta (ADR-014, RE library decision DR-31).** Steps 1 to 5 are done and `v0.9.0` is the last release; steps 6 to 14 were not started and the v1.0.0 gate is not pursued. The state of each step and the reconstructed actuals are in `todo.md`, "Freeze: state of each step". The text below is kept as approved; its forward-looking parts no longer apply.
+
 Status: **Approved by the owner on 2026-11-19:** the plan as drafted, with OD-9, OD-22, OD-23 and OD-24 answered explicitly and the other open decisions on their defaults. Proposed entries are approved one by one when their text is shown. Nothing is built. Drafted on branch `claude/p4-plan-70c902` (not committed). Effort is in agent hours, owner hours and calendar days, as for P2 and P3 **[Inf]** (`plan.md`, "Effort").
 
 ## Requirement and sources
 
 | Document | Role | Status |
 | --- | --- | --- |
-| [SRS](<../requirements/OKF Library Template - Software Requirements Spec.md>) | The requirement; "Next steps" and the template v1.0.0 gate. Front matter `status: accepted` | Accepted |
-| [SDD](<../architecture/OKF Library Template - Software Design Document.md>) §13 (traceability), §14 (P4 row, carried verification items, v1.0.0 gate), §15 (V-01 to V-13), C-07, I-02, I-07, W-01, W-11, W-12 | Defines the phase and its gate | Fixed for P4 |
-| [DDR](<../adr/OKF Library Template - Design Decision Record.md>) | QA-30 (template first), QA-45 (effort), QA-52 (merging template tags), QA-58 to QA-61 (git-local, W-12) | Frozen series; change-log rows still added |
-| [ADR-001 to ADR-011](../adr/README.md) | Notably ADR-001 (Zensical switch criterion, judged on the pilot bundle), ADR-002 (provider-neutral skills), ADR-010 (folder-scope header, built in P4), ADR-011 (generator per library; default revisited before v1.0.0) | Accepted |
-| [P3 close-out](archive/2026-11-p3-site-release-skills/todo.md) | Carried items: P3 PP-13 (approved, applied when the header is built), sandbox clean-up, the P4 estimate (P3 PP-15, applied to SDD §14) | Applied |
-| [Master Test Plan](../testing/master-test-plan.md), [acceptance cases](../testing/acceptance-test-cases.md), [traceability matrix](../testing/traceability-matrix.md), [parameter file](../testing/library-under-test.yaml) | The acceptance level, run at P4; open decisions OD-AT1 to OD-AT5 and PE-AT-1 to PE-AT-5 | Draft; decided in this plan |
-| [Known gaps](../testing/known-gaps.md) | G3, G23, G32, G35, G38, G39 open or carried to P4 | Current |
-| [`docs/guide/runbooks.md#instantiate-a-library`](../../guide/runbooks.md#instantiate-a-library) | The V-06 run sheet | Current |
+| [SRS](<../../../requirements/OKF Library Template - Software Requirements Spec.md>) | The requirement; "Next steps" and the template v1.0.0 gate. Front matter `status: accepted` | Accepted |
+| [SDD](<../../../architecture/OKF Library Template - Software Design Document.md>) §13 (traceability), §14 (P4 row, carried verification items, v1.0.0 gate), §15 (V-01 to V-13), C-07, I-02, I-07, W-01, W-11, W-12 | Defines the phase and its gate | Fixed for P4 |
+| [DDR](<../../../adr/OKF Library Template - Design Decision Record.md>) | QA-30 (template first), QA-45 (effort), QA-52 (merging template tags), QA-58 to QA-61 (git-local, W-12) | Frozen series; change-log rows still added |
+| [ADR-001 to ADR-011](../../../adr/README.md) | Notably ADR-001 (Zensical switch criterion, judged on the pilot bundle), ADR-002 (provider-neutral skills), ADR-010 (folder-scope header, built in P4), ADR-011 (generator per library; default revisited before v1.0.0) | Accepted |
+| [P3 close-out](../2026-11-p3-site-release-skills/todo.md) | Carried items: P3 PP-13 (approved, applied when the header is built), sandbox clean-up, the P4 estimate (P3 PP-15, applied to SDD §14) | Applied |
+| [Master Test Plan](../../../testing/master-test-plan.md), [acceptance cases](../../../testing/acceptance-test-cases.md), [traceability matrix](../../../testing/traceability-matrix.md), [parameter file](../../../testing/library-under-test.yaml) | The acceptance level, run at P4; open decisions OD-AT1 to OD-AT5 and PE-AT-1 to PE-AT-5 | Draft; decided in this plan |
+| [Known gaps](../../../testing/known-gaps.md) | G3, G23, G32, G35, G38, G39 open or carried to P4 | Current |
+| [`docs/guide/runbooks.md#instantiate-a-library`](../../../../guide/runbooks.md#instantiate-a-library) | The V-06 run sheet | Current |
 
 **Abbreviations.** P4: build phase 4, "Pilot and hardening" (SDD §14). FR/NFR: SRS requirements. AD-, QA-, DR-, ADR-: decision IDs, cited as written. I-nn, C-nn, W-nn, V-nn: SDD items. G-n: known gap. AT-: acceptance case. MTP: Master Test Plan. LUT: library under test. RC: release candidate. PP-n: a proposed entry for the owner in this plan; "P3 PP-n" is an entry of the archived P3 plan. OD-n: an open decision with a default (`plan.md`). OD-ATn and PE-AT-n: the MTP's own open decisions and proposed entries.
 

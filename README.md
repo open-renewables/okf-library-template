@@ -4,7 +4,7 @@
 
 A template for building validated, agent-ready knowledge libraries on the Open Knowledge Format (OKF) v0.3.
 
-Status: beta. The tooling, set-up scripts, CI, agent skills and site build are in place; the template is not yet released as v1.0.0 (see `GOVERNANCE.md` for how releases are made).
+Status: frozen at beta on 2026-12-14. Development stopped at the release candidate `v0.9.0` (a pre-release), because the first library planned on the template is being built as a standalone repository; `v1.0.0` is not planned. The tooling, set-up scripts, CI, agent skills and site build are in place and pass their checks, and a library can still be created from `v0.9.0` as a beta. See [ADR-014](docs/development/adr/ADR-014-freeze-template-at-beta.md).
 
 okf-library-template is a thin "profile" layer on the Open Knowledge Format (OKF) v0.3, not a new format. It is independent of the OKF project and of LF Energy, and is not affiliated with either.
 

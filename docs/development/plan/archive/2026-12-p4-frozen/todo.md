@@ -1,5 +1,7 @@
 # Todo: build phase P4
 
+**Stopped on 2026-12-14: template development frozen at beta (ADR-014, RE library decision DR-31).** Steps 1 to 5 are done and `v0.9.0` is the last release; steps 6 to 14 were not started and the v1.0.0 gate is not pursued. The state of each step and the reconstructed actuals are in "Freeze: state of each step" below. The text below is kept as approved; its forward-looking parts no longer apply.
+
 Checklist for `plan.md`; scope and done-when in `SPEC.md`. Tick an item when its check in `plan.md` has passed and the evidence (command and result, or run URL) is noted in the Outcomes table. **NEEDS YOU** marks a decision, person, account, machine or setting from the owner. Nothing is committed, pushed, merged or tagged without the owner's instruction. When a pull request or session closes, note its agent time and owner time in the Outcomes table (plan, rule 9).
 
 ## Before any step
@@ -147,9 +149,46 @@ Checklist for `plan.md`; scope and done-when in `SPEC.md`. Tick an item when its
 - [ ] **NEEDS YOU (person):** push annotated tag `v1.0.0` on the PR 6 merge commit
 - [ ] 14. `release.yml` published a release not marked pre-release; download verified; an asset deletion refused; "Done when" 13 ticked
 - [ ] Proposed entries decided and, where approved, applied; conditional ones closed as "not needed" or decided
-- [ ] On the owner's instruction, move the three plan files to `plan/archive/2026-11-p4-pilot-hardening/` and re-point links
+- [ ] On the owner's instruction, move the three plan files to `plan/archive/2026-11-p4-pilot-hardening/` and re-point links (superseded: archived as `2026-12-p4-frozen/` at the freeze)
 - [ ] **NEEDS YOU (decision):** set the SRS status to `Done` (OD-21); the agent does not change it
 - [ ] Pilot repository archived after `v1.0.0` (OD-2)
+
+## Freeze: state of each step
+
+Recorded on 2026-12-14, when template development was frozen at beta (ADR-014). Boxes above are left as they stood.
+
+| Step | State | Notes |
+| --- | --- | --- |
+| Before any step | Partial | Plan approved; OD answers given. PP decisions taken where they fired (PP-1, PP-8, PP-14, PP-15); the real-life scenario for step 8a was not shared |
+| PR D (1) | Done | #48 |
+| PR 1 (2) | Done | #49 |
+| PR 2 (3) | Done | #50 |
+| PR 3 (4) | Done | #51 |
+| PR U (4a) | Done, one item open | #55; the owner's close reading of the guide was not done |
+| PR V (4b) | Done, one item open | #54; PP-16 (the owner's SRS wording) not applied, so the SRS still names OKF v0.2 in places |
+| RC (5) | Done | `v0.9.0` on `b1c4462`, pre-release, verified (#62) |
+| Pilot (6, 7) | Not started | No pilot repository was created |
+| Library-build test (8) | Not started | FR6.1 and V-06 unmeasured (G43) |
+| Pilot on the platform (9) | Not started | G3, G32, G35 stay open |
+| Traced agent run (10) | Not started | FR7.2 unmeasured (G44) |
+| PR 4, MTP run (11) | Not started | No acceptance results (G45) |
+| PR 5, verification closure (12) | Not started | SDD §15 not brought up to date (G46); PP-2, PP-3, PP-4, PP-9 lapse |
+| PR 6, hardening (13) | Not started | No site-generator ADR (the number ADR-014 went to the freeze); PP-10 lapses; versions stay below `1.0.0` |
+| Exit (14) | Not started | No `v1.0.0`; immutable releases stay off; the SRS stays `accepted` |
+
+Proposed entries at the freeze: PP-1, PP-8, PP-14, PP-15 applied; PP-16 not applied; PP-2, PP-3, PP-4, PP-6, PP-9, PP-10 lapse unapproved; PP-5, PP-7, PP-11, PP-12, PP-13 did not fire.
+
+**Actuals (reconstructed after the fact, not time-logged).**
+
+| Work | Agent hours | Owner hours | Calendar |
+| --- | --- | --- | --- |
+| Plan and its RFC-002 amendment (#47, #53) | about 4 | about 2 | 2026-11-17 to 2026-11-19 |
+| PR D, PR 1, PR 2, PR 3, PR U, PR V (#48 to #55) | about 31 | about 3.5 | 2026-11-19 to 2026-11-20 |
+| RC `v0.9.0` and its record (#62) | about 1 | about 0.25 | 2026-12-14 |
+| Freeze and tidy (this record, ADR-014) | about 3 | about 0.5 | 2026-12-14 |
+| **P4 total** | **about 39** | **about 6.25** | 28 days elapsed, about 5 working days |
+
+Against the amended estimate (agent 59–87 h, owner 16–23 h, 11–16 days for the whole phase), steps 1 to 5 took about half the agent hours; the pilot, timing, agent run, MTP run and hardening, which hold most of the owner hours, were not run.
 
 ## Outcomes
 
