@@ -1,9 +1,14 @@
+# Version updates are paused while template development is frozen at beta
+# (ADR-014): open-pull-requests-limit 0 opens no version-update pull requests.
+# Dependabot alerts are unaffected. A library created from this template
+# should remove the two limit lines to receive updates.
 version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    open-pull-requests-limit: 0
     groups:
       actions:
         patterns: ["*"]
@@ -11,3 +16,4 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    open-pull-requests-limit: 0
